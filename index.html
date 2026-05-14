@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ── SEO & META ──────────────────────────────────────── -->
+    <title>Prism ESG — Climate Financial Risk Screener</title>
+    <meta
+      name="description"
+      content="Prism ESG benchmarks 10 major public companies across 5 financially-framed climate metrics. Free, public-facing, and built for non-analysts."
+    />
+    <meta name="author" content="Collin Hanson" />
+
+    <!-- Open Graph (LinkedIn / social previews) -->
+    <meta property="og:title" content="Prism ESG — Climate Financial Risk Screener" />
+    <meta
+      property="og:description"
+      content="10 companies. 5 metrics. 30 seconds. Benchmarking climate transition risk across Technology, Financial Services, Energy, Consumer, and Real Estate."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/prism-logo.svg" />
+
+    <!-- ── FAVICON ─────────────────────────────────────────── -->
+    <link rel="icon" type="image/svg+xml" href="assets/prism-logo.svg" />
+
+    <!-- ── STYLES ──────────────────────────────────────────── -->
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- ── CHART.JS (CDN) ──────────────────────────────────── -->
+    <!-- No defer — must be available before app scripts execute -->
+    <script src="js/vendor/chart.umd.js"></script>
+  </head>
+
+  <body>
+
+    <!-- ══════════════════════════════════════════════════════
+         NAVIGATION
+    ═══════════════════════════════════════════════════════ -->
+    <nav class="nav">
+
+      <!-- Logo -->
+      <div class="nav-logo" onclick="goTab('overview')">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon
+            points="14,2 26,24 2,24"
+            fill="none"
+            stroke="#c8f060"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <line x1="14" y1="2" x2="8"  y2="24" stroke="#60d4f0" stroke-width="1"   stroke-dasharray="2,2"/>
+          <line x1="14" y1="2" x2="19" y2="24" stroke="#f0b060" stroke-width="1"   stroke-dasharray="2,2"/>
+          <line x1="14" y1="2" x2="23" y2="18" stroke="#f06090" stroke-width="0.8" stroke-dasharray="1,3"/>
+          <circle cx="14" cy="2" r="2" fill="#c8f060" opacity="0.8"/>
+        </svg>
+        <span class="nav-logo-text">Prism <span>ESG</span></span>
+      </div>
+
+      <!-- Tabs -->
+      <div
+        class="nav-tab active"
+        id="tab-overview"
+        onclick="goTab('overview')"
+        role="tab"
+        aria-selected="true"
+      >Overview</div>
+
+      <div
+        class="nav-tab"
+        id="tab-deepdive"
+        onclick="goTab('deepdive')"
+        role="tab"
+        aria-selected="false"
+      >Company Dive</div>
+
+      <div
+        class="nav-tab"
+        id="tab-sector"
+        onclick="goTab('sector')"
+        role="tab"
+        aria-selected="false"
+      >Sector View</div>
+
+      <div
+        class="nav-tab"
+        id="tab-citations"
+        onclick="goTab('citations')"
+        role="tab"
+        aria-selected="false"
+      >Data &amp; Sources</div>
+
+      <div class="nav-right">2023 Data Snapshot</div>
+
+    </nav>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         PAGE 1 — OVERVIEW
+    ═══════════════════════════════════════════════════════ -->
+    <main>
+
+    <section class="page active" id="page-overview" role="tabpanel">
+      <div class="page-title">Climate Financial Risk Screener</div>
+      <div class="page-subtitle">10 Companies. 5 Metrics. 30 Seconds.</div>
+      <div class="page-desc">
+        Click any row to explore a company in depth. Data sourced from company
+        sustainability reports, SEC filings, CDP, SBTi, and MSCI.
+      </div>
+
+      <div class="grid-wrapper">
+        <table class="grid-table" role="table" aria-label="ESG benchmark comparison table">
+          <thead>
+            <tr>
+              <th scope="col">Company</th>
+              <th scope="col" class="metric-col">
+                Carbon Intensity
+                <br /><span style="font-size:9px;font-weight:400;color:var(--text3)">MT CO₂e / $M rev</span>
+              </th>
+              <th scope="col" class="metric-col">
+                Renewables
+                <br /><span style="font-size:9px;font-weight:400;color:var(--text3)">% of operations</span>
+              </th>
+              <th scope="col" class="metric-col">
+                CDP Score
+                <br /><span style="font-size:9px;font-weight:400;color:var(--text3)">Climate</span>
+              </th>
+              <th scope="col" class="metric-col">
+                SBTi Status
+                <br /><span style="font-size:9px;font-weight:400;color:var(--text3)">Validated / Committed</span>
+              </th>
+              <th scope="col" class="metric-col">
+                MSCI ESG
+                <br /><span style="font-size:9px;font-weight:400;color:var(--text3)">Rating</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="overview-tbody">
+            <!-- Populated by app.js → buildOverview() -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Legend -->
+      <div class="key-row">
+        <div class="key-item">
+          <span class="badge badge-aaa" style="padding:2px 5px">AAA</span> Leader
+        </div>
+        <div class="key-item">
+          <span class="badge badge-bb" style="padding:2px 5px">BB</span> Average
+        </div>
+        <div class="key-item">
+          <span class="badge badge-ccc" style="padding:2px 5px">CCC</span> Laggard
+        </div>
+        <div class="key-item">
+          <span class="badge badge-cdp-a" style="padding:2px 5px">A</span> CDP Top Score
+        </div>
+        <div class="key-item">
+          <span class="badge badge-sbti-v" style="padding:2px 5px">Validated</span> SBTi confirmed
+        </div>
+        <div class="key-hint">← Click any row for deep dive</div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         PAGE 2 — COMPANY DEEP DIVE
+    ═══════════════════════════════════════════════════════ -->
+    <section class="page" id="page-deepdive" role="tabpanel">
+      <div class="page-title">Company Deep Dive</div>
+      <div class="page-subtitle">Select a company</div>
+      <div class="page-desc">
+        Radar chart across all 5 metrics + plain-English financial risk summary.
+      </div>
+
+      <!-- Company selector buttons -->
+      <div class="company-selector" id="co-selector" role="group" aria-label="Company selector">
+        <!-- Populated by app.js → buildSelector() -->
+      </div>
+
+      <!-- Dive content — hidden until a company is selected -->
+      <div id="dive-content" style="display:none">
+        <div class="dive-panel">
+
+          <!-- Metric breakdown -->
+          <div class="dive-card">
+            <div class="dive-card-title">Metric Breakdown</div>
+            <div id="dive-metrics-list">
+              <!-- Populated by app.js → openDive() -->
+            </div>
+            <div class="source-row" id="dive-sources">
+              <!-- Populated by app.js → openDive() -->
+            </div>
+          </div>
+
+          <!-- Radar chart -->
+          <div class="dive-card">
+            <div class="dive-card-title">ESG Performance Radar</div>
+            <div class="radar-wrap">
+              <canvas
+                id="radarChart"
+                width="432"
+                height="432"
+                role="img"
+                aria-label="Radar chart showing ESG scores across 5 metrics"
+              ></canvas>
+            </div>
+          </div>
+
+          <!-- Risk summary -->
+          <div class="risk-card">
+            <div class="dive-card-title">
+              Financial Risk Summary
+              <span style="color:var(--text3);font-size:9px;margin-left:6px;font-weight:400">
+                Sourced &amp; written by Collin Hanson
+              </span>
+            </div>
+            <div id="dive-risk-content">
+              <!-- Populated by app.js → openDive() -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         PAGE 3 — SECTOR VIEW
+    ═══════════════════════════════════════════════════════ -->
+    <section class="page" id="page-sector" role="tabpanel">
+      <div class="page-title">Sector View</div>
+      <div class="page-subtitle">Which sectors lead — and which lag?</div>
+      <div class="page-desc">
+        ESG leaders and laggards grouped by sector. Click any company to open its deep dive.
+      </div>
+
+      <div class="sector-grid" id="sector-grid">
+        <!-- Populated by app.js → buildSector() -->
+      </div>
+
+      <div class="sector-reading-note">
+        <strong>Reading this view:</strong> Carbon intensity and MSCI rating are
+        the two most financially material metrics for near-term transition risk.
+        High carbon intensity signals exposure to carbon pricing; low MSCI ratings
+        indicate weaker governance and disclosure practices that institutional
+        investors increasingly penalize at cost of capital.
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         PAGE 4 — DATA & SOURCES
+    ═══════════════════════════════════════════════════════ -->
+    <section class="page" id="page-citations" role="tabpanel">
+      <div class="page-title">Data &amp; Sources</div>
+      <div class="page-subtitle">Every number, every source.</div>
+      <div class="page-desc">
+        All data verified against primary company disclosures. No estimated or
+        modeled figures unless explicitly noted.
+      </div>
+
+      <div class="cite-intro">
+        <strong>Data integrity policy:</strong> Prism ESG uses only primary
+        sources — company sustainability reports, SEC filings, and direct CDP/SBTi
+        disclosures. Ratings (MSCI, CDP scores) are sourced from public aggregators
+        where direct access is restricted. Carbon intensity figures are calculated
+        by dividing reported Scope 1+2 market-based emissions by the same fiscal
+        year's total revenue from SEC 10-K filings. No third-party estimates or
+        modeled emissions are used.
+      </div>
+
+      <!-- Per-company citations -->
+      <div id="cite-companies">
+        <!-- Populated by app.js → buildCitations() -->
+      </div>
+
+      <!-- Methodology -->
+      <div class="cite-methodology">
+        <h3>Calculation Methodology</h3>
+        <div class="cite-method-row">
+          <span class="cite-method-label">Carbon Intensity</span>
+          <span class="cite-method-desc">
+            Scope 1 + Scope 2 (market-based) MT CO₂e ÷ total annual revenue ($M)
+            from the same fiscal year 10-K. Market-based Scope 2 used where
+            reported; location-based noted where market-based is unavailable.
+          </span>
+        </div>
+        <div class="cite-method-row">
+          <span class="cite-method-label">Renewable Energy %</span>
+          <span class="cite-method-desc">
+            Percentage of total electricity consumption from renewable sources as
+            reported in the company's sustainability report or CDP response.
+            Includes RECs, PPAs, and on-site generation unless otherwise noted.
+          </span>
+        </div>
+        <div class="cite-method-row">
+          <span class="cite-method-label">CDP Climate Score</span>
+          <span class="cite-method-desc">
+            Letter grade from CDP's annual climate change questionnaire (A–F scale).
+            Sourced from CDP open data portal or KnowESG public aggregator.
+            Reporting year corresponds to prior calendar year disclosure cycle.
+          </span>
+        </div>
+        <div class="cite-method-row">
+          <span class="cite-method-label">SBTi Status</span>
+          <span class="cite-method-desc">
+            Validated = independently audited target on file with SBTi. Committed
+            = company has signed a commitment letter but target is not yet
+            validated. None = no SBTi engagement. Sourced from SBTi Companies
+            Taking Action dashboard.
+          </span>
+        </div>
+        <div class="cite-method-row">
+          <span class="cite-method-label">MSCI ESG Rating</span>
+          <span class="cite-method-desc">
+            AAA–CCC scale from MSCI ESG Ratings. Direct MSCI access is
+            subscription-based; ratings sourced from KnowESG.com public aggregator
+            and cross-referenced with available public disclosures. Ratings are
+            subject to change.
+          </span>
+        </div>
+        <div class="cite-method-row">
+          <span class="cite-method-label">Radar Chart Scores</span>
+          <span class="cite-method-desc">
+            Raw metric values normalized to 0–100 for visualization. Carbon
+            intensity uses an inverse scale (lower intensity = higher score).
+            Renewables map directly. CDP, SBTi, and MSCI use ordinal mappings.
+            Scores are visual aids only — not composite ratings.
+          </span>
+        </div>
+      </div>
+
+      <!-- Aggregator sources -->
+      <div class="cite-aggr">
+        <div class="cite-aggr-header">Aggregator &amp; Rating Sources</div>
+        <div class="cite-aggr-row">
+          <span class="cite-aggr-label">CDP Open Data</span>
+          <span class="cite-aggr-val">
+            <a href="https://www.cdp.net/en/responses" target="_blank" rel="noopener noreferrer">cdp.net/en/responses</a>
+            — Annual climate change questionnaire scores. Free public access for most recent year.
+          </span>
+        </div>
+        <div class="cite-aggr-row">
+          <span class="cite-aggr-label">SBTi Dashboard</span>
+          <span class="cite-aggr-val">
+            <a href="https://sciencebasedtargets.org/companies-taking-action" target="_blank" rel="noopener noreferrer">sciencebasedtargets.org/companies-taking-action</a>
+            — Live status of all company commitments and validations.
+          </span>
+        </div>
+        <div class="cite-aggr-row">
+          <span class="cite-aggr-label">MSCI / KnowESG</span>
+          <span class="cite-aggr-val">
+            <a href="https://knowesg.com" target="_blank" rel="noopener noreferrer">knowesg.com</a>
+            — Free public aggregator of MSCI ESG ratings, CDP scores, and SBTi
+            status. Used where direct MSCI access is paywalled.
+          </span>
+        </div>
+        <div class="cite-aggr-row">
+          <span class="cite-aggr-label">SEC EDGAR</span>
+          <span class="cite-aggr-val">
+            <a href="https://www.sec.gov/cgi-bin/browse-edgar" target="_blank" rel="noopener noreferrer">sec.gov/cgi-bin/browse-edgar</a>
+            — Annual 10-K filings used for all revenue figures.
+          </span>
+        </div>
+      </div>
+
+    </section>
+
+    </main>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════════════════ -->
+    <footer style="
+      margin-top: 48px;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text3);
+      font-family: var(--font-mono);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    ">
+      <span>
+        Built by
+        <a
+          href="https://www.linkedin.com/in/collinhanson"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="color:var(--accent2)"
+        >Collin Hanson</a>
+        · LEED Green Associate · B.S. Sustainability &amp; Coastal Resilience
+      </span>
+      <span>Data snapshot: 2023 reporting year · Not investment advice</span>
+    </footer>
+
+    <!-- ── APP SCRIPTS (order matters) ─────────────────────── -->
+    <!-- data.js first — defines DATA, SECTORS, SECTOR_COLORS, SECTOR_INSIGHTS -->
+    <!-- chart.js second — defines buildRadar(), depends on Chart.js -->
+    <!-- app.js last — uses all of the above -->
+    <script src="js/data.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/app.js"></script>
+
+  </body>
+</html>
